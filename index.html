@@ -103,8 +103,8 @@ header .hero-place{
 <label for="name">Nome</label><input id="name" required autocomplete="given-name">
 <label for="surname">Cognome</label><input id="surname" required autocomplete="family-name">
 <label for="specialty">Specializzazione</label><input id="specialty" required>
-<label for="contact">Cellulare o email</label>
-<input id="contact" required autocapitalize="none" spellcheck="false">
+<label for="contact">Cellulare o email <span class="optional">(facoltativo)</span></label>
+<input id="contact" autocapitalize="none" spellcheck="false">
 <label for="notes">Ti serve qualcosa sul posto? <span class="optional">(facoltativo)</span></label>
 <textarea id="notes" rows="2"></textarea>
 <button type="submit" disabled>Invia disponibilità</button>
@@ -308,6 +308,7 @@ confirmation.addEventListener('close', () => {
 
 function readContact(value) {
   const contact = value.trim();
+  if (!contact) return {};
   if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) return {email: contact};
 
   const digits = contact.replace(/[ ()-]/g, '');
