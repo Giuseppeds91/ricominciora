@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cuccaro Vetere e la Prevenzione</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f7f8f3;color:#25392f;font:16px/1.5 system-ui,sans-serif}main{max-width:850px;margin:auto;padding:clamp(20px,5vw,56px) 20px}header{margin-bottom:24px;padding:clamp(22px,5vw,42px);border:1px solid #dce8df;border-radius:22px;background:linear-gradient(115deg,#edf4eb,#f8fbf6)}small{color:#486659}h1{font:clamp(32px,6vw,56px)/1.04 Georgia,serif;letter-spacing:-.045em;margin:12px 0;max-width:16ch;text-wrap:balance}h2{font-size:21px;margin:0 0 12px}p{margin:8px 0}header p{max-width:55ch;color:#375548;text-wrap:pretty;margin:0}.layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.card{background:white;border:1px solid #dfe7dd;border-radius:20px;padding:20px}label{display:block;font-weight:600;margin:10px 0 4px}select,input,textarea,button{font:inherit}select,input,textarea{width:100%;min-height:44px;padding:8px;border:1px solid #aebfb4;border-radius:8px;background:white;color:inherit}textarea{resize:vertical}button{cursor:pointer;border:1px solid #c9d8cd;border-radius:9px;min-height:44px;padding:8px 10px;background:#f7faf6;color:inherit;text-align:left}button:hover{background:#e8f0e7}button[aria-pressed=true],button[type=submit]{background:#245740;color:#fff;border-color:#245740}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #297759;outline-offset:2px}.days{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}.days button small{display:block;color:inherit;font-size:.81rem}.people{overflow-wrap:anywhere;padding:10px 12px;background:#edf4eb;border-radius:10px;margin:10px 0}.note{font-size:.875rem;color:#486659}.demo{margin-top:16px}.optional{font-weight:400}button[type=submit]{margin-top:12px}#outcome{font-weight:600}#details{scroll-margin-top:12px}
+*{box-sizing:border-box}body{margin:0;background:#f7f8f3;color:#25392f;font:16px/1.5 system-ui,sans-serif}main{max-width:850px;margin:auto;padding:clamp(20px,5vw,56px) 20px}header{margin-bottom:24px;padding:clamp(22px,5vw,42px);border:1px solid #dce8df;border-radius:22px;background:linear-gradient(115deg,#edf4eb,#f8fbf6)}small{color:#486659}h1{font:clamp(32px,6vw,56px)/1.04 Georgia,serif;letter-spacing:-.045em;margin:12px 0;max-width:16ch;text-wrap:balance}h2{font-size:21px;margin:0 0 12px}p{margin:8px 0}header p{max-width:55ch;color:#375548;text-wrap:pretty;margin:0}.layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.card{background:white;border:1px solid #dfe7dd;border-radius:20px;padding:20px}label{display:block;font-weight:600;margin:10px 0 4px}select,input,textarea,button{font:inherit}select,input,textarea{width:100%;min-height:44px;padding:8px;border:1px solid #aebfb4;border-radius:8px;background:white;color:inherit}textarea{resize:vertical}button{cursor:pointer;border:1px solid #c9d8cd;border-radius:9px;min-height:44px;padding:8px 10px;background:#f7faf6;color:inherit;text-align:left}button:hover{background:#e8f0e7}button[aria-pressed=true],button[type=submit]{background:#245740;color:#fff;border-color:#245740}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #297759;outline-offset:2px}.days{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}.days button small{display:block;color:inherit;font-size:.81rem}.people{overflow-wrap:anywhere;padding:10px 12px;background:#edf4eb;border-radius:10px;margin:10px 0}.note{font-size:.875rem;color:#486659}.optional{font-weight:400}button[type=submit]{margin-top:12px}#outcome{font-weight:600}#details{scroll-margin-top:12px}
 [hidden]{display:none!important}
 .primary{display:block;width:100%;margin-top:14px;text-align:center;background:#245740;color:white;border-color:#245740}
 .primary:hover{background:#1b4633}
@@ -13,7 +13,7 @@
 #date-title{text-transform:capitalize}
 #date-title,#availability,#month{scroll-margin-top:12px}
 #fixed-shift{font-weight:600}
-.weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+ .weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 .weekdays{margin-top:16px;font-size:.75rem;color:#486659;font-weight:650}
 .days{margin-top:5px}
 .days button,.date-muted{display:grid;place-items:center;min-height:44px;padding:2px;line-height:1}
@@ -43,179 +43,185 @@
   .date-muted{min-height:44px}
   button[type=submit],#choose-another,.primary{width:100%;min-height:48px;text-align:center}
 }
+dialog{width:min(440px,calc(100% - 24px));max-height:calc(100% - 24px);padding:22px;border:1px solid #dfe7dd;border-radius:20px;background:#245740;color:#fff}
+dialog::backdrop{background:rgb(19 38 29 / 54%)}
+dialog .note{color:#fff}
+dialog form .primary{background:#fff;color:#245740;border-color:#fff;min-height:44px}
+dialog form .primary:hover{background:#e8f0e7}
+.dialog-link{background:none;color:inherit;border:0;text-decoration:underline;padding:0 4px;vertical-align:middle}
+.dialog-link:hover{background:#37684f}
+dialog button:focus-visible{outline-color:#fff}
+#confirmed-date{font-weight:700;text-transform:capitalize}
+#availability button:disabled{background:#e8ede8;color:#516258;border-color:#cdd8cf;cursor:default}
+header h1{
+  max-width:none;
+  margin:12px 0 4px;
+  font-size:clamp(30px,6.6vw,52px);
+  text-wrap:initial;
+}
+.hero-emphasis{white-space:nowrap}
+header .hero-place{
+  color:#375548;
+  font:500 clamp(18px,3vw,25px)/1.2 Georgia,serif;
+  margin:0 0 14px;
+}
+@media (max-width:620px){
+  header h1{margin-top:8px}
+  header .hero-place{margin-bottom:10px}
+}
 </style>
 </head>
-<body>
-<main>
+<body><main>
 <header>
-  <small>Cuccaro Vetere e la Prevenzione · 2027</small>
-  <h1>Una giornata per la salute di Cuccaro</h1>
-  <p>Ci farebbe piacere averti con noi per una giornata di prevenzione a Cuccaro Vetere. Scegli un sabato e ci organizziamo insieme.</p>
+<small>Giornate di prevenzione 2027</small>
+<h1>La Prevenzione <span class="hero-emphasis">è VITA</span></h1>
+<p class="hero-place">Cuccaro Vetere</p>
+<p>Ci farebbe piacere averti con noi. Scegli il sabato che ti è più comodo e concordiamo insieme i dettagli.</p>
 </header>
-
 <div class="layout">
-  <section class="card">
-    <div class="calendar-heading">
-      <h2>Scegli un sabato</h2>
-      <label for="month">Mese</label>
-      <select id="month"></select>
-    </div>
-    <div class="weekdays" aria-hidden="true">
-      <span>Lun</span><span>Mar</span><span>Mer</span><span>Gio</span>
-      <span>Ven</span><span>Sab</span><span>Dom</span>
-    </div>
-    <div class="days" id="days"></div>
-    <p class="note legend"><span>Puoi unirti</span><span>Al completo</span></p>
-  </section>
-
-  <section class="card" id="details" aria-labelledby="date-title" hidden>
-    <h2 id="date-title" tabindex="-1"></h2>
-    <div id="people" class="people" hidden></div>
-    <p id="fixed-shift" hidden></p>
-    <p id="message"></p>
-
-    <button type="button" class="primary" id="open-form"
-      aria-controls="availability" aria-expanded="false">
-      Indica la tua disponibilità
-    </button>
-    <button type="button" id="choose-another" hidden>Scegli un altro sabato</button>
-
-    <form id="availability" tabindex="-1" aria-labelledby="date-title" hidden>
-      <div id="shift-choice">
-        <label for="shift">Fascia oraria</label>
-        <select id="shift"></select>
-      </div>
-      <p class="note">Gli orari sono indicativi e li concorderemo insieme.</p>
-
-      <label for="name">Nome e cognome</label>
-      <input id="name" required autocomplete="name">
-
-      <label for="specialty">Specializzazione</label>
-      <input id="specialty" required>
-
-      <label for="contact">Cellulare o email</label>
-      <input id="contact" required>
-
-      <label for="notes">Ti serve qualcosa sul posto? <span class="optional">(facoltativo)</span></label>
-      <textarea id="notes" rows="2"></textarea>
-
-      <button type="submit">Invia disponibilità di prova</button>
-    </form>
-    <p id="outcome" role="status"></p>
-  </section>
+<section class="card">
+<div class="calendar-heading">
+<h2>Scegli un sabato</h2>
+<label for="month">Mese</label><select id="month"></select>
 </div>
-
-<p class="note demo">Anteprima · I nomi sono di esempio. Il modulo simula l’invio senza trasmettere dati.</p>
+<div class="weekdays" aria-hidden="true">
+<span>Lun</span><span>Mar</span><span>Mer</span><span>Gio</span><span>Ven</span><span>Sab</span><span>Dom</span>
+</div>
+<div class="days" id="days"></div>
+<p class="note legend"><span>Puoi unirti</span><span>Al completo</span></p>
+</section>
+<section class="card" id="details" aria-labelledby="date-title" hidden>
+<h2 id="date-title" tabindex="-1"></h2>
+<div id="people" class="people" hidden></div>
+<p id="fixed-shift" hidden></p>
+<p id="message"></p>
+<button type="button" class="primary" id="open-form" aria-controls="availability" aria-expanded="false">Inserisci la tua disponibilità</button>
+<button type="button" id="choose-another" hidden>Scegli un altro sabato</button>
+<form id="availability" tabindex="-1" aria-labelledby="date-title" hidden>
+<div id="shift-choice"><label for="shift">Fascia oraria</label><select id="shift"></select></div>
+<p class="note">Gli orari sono indicativi e li concorderemo insieme.</p>
+<label for="name">Nome</label><input id="name" required autocomplete="given-name">
+<label for="surname">Cognome</label><input id="surname" required autocomplete="family-name">
+<label for="specialty">Specializzazione</label><input id="specialty" required>
+<label for="contact">Cellulare o email</label>
+<input id="contact" required autocapitalize="none" spellcheck="false">
+<label for="notes">Ti serve qualcosa sul posto? <span class="optional">(facoltativo)</span></label>
+<textarea id="notes" rows="2"></textarea>
+<button type="submit" disabled>Invia disponibilità</button>
+<p class="note">La disponibilità verrà aggiunta al calendario dopo la conferma.</p>
+</form>
+<p id="outcome" role="status"></p>
+</section>
+</div>
+<dialog id="confirmation" aria-labelledby="confirmation-title">
+<div id="confirmed-content">
+<h2 id="confirmation-title">Grazie, abbiamo ricevuto la tua disponibilità!</h2>
+<p id="confirmed-date"></p>
+<p id="confirmed-shift"></p>
+<p>Aggiorneremo il calendario a breve.</p>
+<p class="note">Per aggiungere un’altra data, seleziona <strong>Torna al calendario</strong>. Se hai confermato il giorno sbagliato, <button type="button" class="dialog-link" id="cancel-availability">clicca qui</button> per annullarlo.</p>
+<p id="cancel-status" role="status"></p>
+</div>
+<div id="cancelled-content" hidden>
+<h2 id="cancelled-title" tabindex="-1">Richiesta di annullamento ricevuta</h2>
+<p id="cancelled-date"></p>
+<p>Se vuoi, puoi scegliere un’altra data dal calendario.</p>
+</div>
+<form method="dialog">
+<button type="submit" class="primary" id="close-confirmation" autofocus>Torna al calendario</button>
+</form>
+</dialog>
 </main>
-
 <script>
 const byId = id => document.getElementById(id);
 const month = byId('month');
 const days = byId('days');
 const shift = byId('shift');
 const form = byId('availability');
-const slots = {
-  morning: 'Mattina · 09:30–13:00',
-  afternoon: 'Pomeriggio · 14:30–18:30'
-};
+const submit = form.querySelector('button[type="submit"]');
+let sending = false;
+const slots = {morning:'Mattina · 09:30–13:00', afternoon:'Pomeriggio · 14:30–18:30'};
+// Inserisci l’URL del servizio che riceve le richieste e accetta invii JSON.
+const submissionEndpoint = 'https://formspree.io/f/mjyrywlv';
 
+// Aggiungi i medici confermati qui. Usa una riga per sabato,
+// "morning" o "afternoon" e al massimo due nomi in people.
+// Formato: ['2027-01-09', {shift: 'morning', people: ['Nome Cognome · Specializzazione']}],
 const entries = new Map([
-  ['0-9', {shift: 'morning', people: ['Dott.ssa Maria Rossi · Cardiologia']}],
-  ['0-23', {shift: 'afternoon', people: ['Dott. Andrea Bianchi · Dermatologia']}],
-  ['0-16', {
-    shift: 'morning',
-    people: ['Dott.ssa Giulia Verdi · Oculistica', 'Dott. Luca Neri · Otorinolaringoiatria']
-  }]
 ]);
 
-const longDay = new Intl.DateTimeFormat('it-IT', {
-  weekday: 'long', day: 'numeric', month: 'long'
-});
-const monthName = new Intl.DateTimeFormat('it-IT', {month: 'long', year: 'numeric'});
-const formatDate = (m, d) => new Date(2027, m, d);
+const longDay = new Intl.DateTimeFormat('it-IT',{weekday:'long',day:'numeric',month:'long'});
+const monthName = new Intl.DateTimeFormat('it-IT',{month:'long',year:'numeric'});
+const formatDate = (m,d) => new Date(2027,m,d);
+const dateKey = (monthIndex, day) =>
+  `2027-${String(monthIndex + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 const details = byId('details');
 const openForm = byId('open-form');
 const chooseAnother = byId('choose-another');
 let selected = null;
 
-for (let m = 0; m < 12; m++) {
-  month.add(new Option(monthName.format(formatDate(m, 1)), m));
-}
-for (const [value, label] of Object.entries(slots)) {
-  shift.add(new Option(label, value));
-}
+for (let m=0;m<12;m++) month.add(new Option(monthName.format(formatDate(m,1)),m));
+for (const [value,label] of Object.entries(slots)) shift.add(new Option(label,value));
 
 function reveal(element) {
-  element.focus({preventScroll: true});
+  element.focus({preventScroll:true});
   if (matchMedia('(max-width:620px)').matches) {
     element.scrollIntoView({
-      block: 'start',
-      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+      block:'start',
+      behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'
     });
   }
 }
 
-function render(focusDate = false) {
+function render(focusDate=false) {
   const m = Number(month.value);
-  const entry = entries.get(m + '-' + selected);
+  const entry = entries.get(dateKey(m,selected));
   const count = entry?.people.length ?? 0;
   days.replaceChildren();
-
-  const leading = (formatDate(m, 1).getDay() + 6) % 7;
-  for (let i = 0; i < leading; i++) {
-    days.append(document.createElement('span'));
-  }
-
-  for (let d = 1; d <= formatDate(m + 1, 0).getDate(); d++) {
-    const date = formatDate(m, d);
+  const leading = (formatDate(m,1).getDay()+6)%7;
+  for (let i=0;i<leading;i++) days.append(document.createElement('span'));
+  for (let d=1;d<=formatDate(m+1,0).getDate();d++) {
+    const date = formatDate(m,d);
     if (date.getDay() !== 6) {
       const inactive = document.createElement('span');
       inactive.className = 'date-muted';
       inactive.textContent = d;
-      inactive.setAttribute('aria-hidden', 'true');
+      inactive.setAttribute('aria-hidden','true');
       days.append(inactive);
       continue;
     }
-
-    const people = entries.get(m + '-' + d)?.people.length ?? 0;
+    const people = entries.get(dateKey(m,d))?.people.length ?? 0;
     const button = document.createElement('button');
     button.type = 'button';
-    button.setAttribute('aria-pressed', String(d === selected));
+    button.setAttribute('aria-pressed',String(d===selected));
     button.textContent = d;
     button.dataset.count = people;
-    const status = ['Libero', 'Puoi unirti', 'Al completo'][people];
-    button.setAttribute('aria-label', longDay.format(date) + ' · ' + status);
-    button.addEventListener('click', () => {
-      selected = d;
-      render(true);
-    });
+    const status = ['Libero','Puoi unirti','Al completo'][people];
+    button.setAttribute('aria-label', longDay.format(date)+' · '+status);
+    button.addEventListener('click',()=>{selected=d;render(true)});
     days.append(button);
   }
-
-  details.hidden = selected === null;
+  details.hidden = selected===null;
   if (details.hidden) return;
-
-  byId('date-title').textContent = longDay.format(formatDate(m, selected));
+  byId('date-title').textContent = longDay.format(formatDate(m,selected));
   const people = byId('people');
   people.replaceChildren();
-
   for (const name of entry?.people ?? []) {
     const row = document.createElement('p');
     row.textContent = name;
     people.append(row);
   }
-
-  people.hidden = count === 0;
+  people.hidden = count===0;
   form.hidden = true;
-  openForm.hidden = count === 2;
-  openForm.setAttribute('aria-expanded', 'false');
-  openForm.textContent = count === 1
-    ? (entry.shift === 'morning' ? 'Partecipa alla mattina' : 'Partecipa al pomeriggio')
-    : 'Indica la tua disponibilità';
-  chooseAnother.hidden = count !== 2;
-  byId('shift-choice').hidden = count !== 0;
-  shift.disabled = count !== 0;
-  byId('fixed-shift').hidden = count === 0;
+  openForm.hidden = count===2;
+  openForm.setAttribute('aria-expanded','false');
+  openForm.textContent = count===1
+    ? (entry.shift==='morning'?'Partecipa alla mattina':'Partecipa al pomeriggio')
+    : 'Inserisci la tua disponibilità';
+  chooseAnother.hidden = count!==2;
+  byId('shift-choice').hidden = count!==0;
+  shift.disabled = count!==0;
+  byId('fixed-shift').hidden = count===0;
   byId('fixed-shift').textContent = entry ? slots[entry.shift] : '';
   byId('message').textContent = [
     'Per questo sabato puoi scegliere tra mattina e pomeriggio.',
@@ -223,47 +229,154 @@ function render(focusDate = false) {
     'Per questa data partecipano già due medici.'
   ][count];
   byId('outcome').textContent = '';
-
   if (focusDate) reveal(byId('date-title'));
 }
-
-month.addEventListener('change', () => {
-  selected = null;
+month.addEventListener('change',()=>{
+  selected=null;
   render();
 });
-
-openForm.addEventListener('click', () => {
-  form.hidden = false;
-  openForm.setAttribute('aria-expanded', 'true');
-  openForm.hidden = true;
+openForm.addEventListener('click',()=>{
+  form.hidden=false;
+  openForm.setAttribute('aria-expanded','true');
+  openForm.hidden=true;
+  updateSubmit();
   reveal(form);
 });
+chooseAnother.addEventListener('click',()=>{
+  selected=null;
+  render();
+  reveal(month);
+});
+const confirmation = byId('confirmation');
+const cancelAvailability = byId('cancel-availability');
+const closeConfirmation = byId('close-confirmation');
+let acceptedAvailability = null;
 
-chooseAnother.addEventListener('click', () => {
+async function sendAvailability(payload) {
+  const response = await fetch(submissionEndpoint, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+    body: JSON.stringify(payload)
+  });
+  if (!response.ok) throw new Error('Invio non riuscito');
+}
+
+function showConfirmation(payload, date) {
+  acceptedAvailability = payload;
+  byId('confirmed-date').textContent = date;
+  byId('confirmed-shift').textContent = payload.fascia;
+  byId('confirmed-content').hidden = false;
+  byId('cancelled-content').hidden = true;
+  byId('cancel-status').textContent = '';
+  confirmation.setAttribute('aria-labelledby', 'confirmation-title');
+  confirmation.showModal();
+}
+
+confirmation.addEventListener('cancel', event => {
+  if (cancelAvailability.disabled) event.preventDefault();
+});
+
+cancelAvailability.addEventListener('click', async () => {
+  if (!acceptedAvailability || cancelAvailability.disabled) return;
+  cancelAvailability.disabled = true;
+  closeConfirmation.disabled = true;
+  byId('cancel-status').textContent = 'Annullamento in corso…';
+
+  try {
+    const {note, ...availability} = acceptedAvailability;
+    await sendAvailability({...availability, operazione: 'annullamento'});
+    byId('cancelled-date').textContent = byId('confirmed-date').textContent;
+    byId('confirmed-content').hidden = true;
+    byId('cancelled-content').hidden = false;
+    confirmation.setAttribute('aria-labelledby', 'cancelled-title');
+    byId('cancelled-title').focus();
+    acceptedAvailability = null;
+  } catch {
+    byId('cancel-status').textContent = 'Non siamo riusciti a inviare l’annullamento. Riprova tra poco.';
+  } finally {
+    cancelAvailability.disabled = false;
+    closeConfirmation.disabled = false;
+  }
+});
+confirmation.addEventListener('close', () => {
   selected = null;
+  byId('notes').value = '';
+  shift.selectedIndex = 0;
   render();
   reveal(month);
 });
 
-form.addEventListener('submit', event => {
-  event.preventDefault();
-  const key = month.value + '-' + selected;
-  const entry = entries.get(key) ?? {shift: shift.value, people: []};
-  if (entry.people.length >= 2) return;
+function readContact(value) {
+  const contact = value.trim();
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) return {email: contact};
 
-  if (!byId('name').value.trim() || !byId('specialty').value.trim() || !byId('contact').value.trim()) {
-    byId('outcome').textContent = 'Completa nome, specializzazione e recapito.';
+  const digits = contact.replace(/[ ()-]/g, '');
+  if (/^\+?[0-9]{7,15}$/.test(digits)) return {cellulare: digits};
+
+  return null;
+}
+
+function readRequiredFields() {
+  const name = byId('name').value.trim();
+  const surname = byId('surname').value.trim();
+  const specialty = byId('specialty').value.trim();
+  const contact = readContact(byId('contact').value);
+  return name && surname && specialty && contact
+    ? {nome: name, cognome: surname, specializzazione: specialty, ...contact}
+    : null;
+}
+
+function updateSubmit() {
+  submit.disabled = sending || !readRequiredFields();
+}
+
+form.addEventListener('input', updateSubmit);
+form.addEventListener('focusin', updateSubmit);
+window.addEventListener('pageshow', updateSubmit);
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  const outcome = byId('outcome');
+  if (selected === null) return;
+
+  const monthIndex = Number(month.value);
+  const key = dateKey(monthIndex, selected);
+  const entry = entries.get(key);
+  if ((entry?.people.length ?? 0) >= 2) return;
+
+  const fields = readRequiredFields();
+  if (!fields || sending) return;
+  if (!submissionEndpoint) {
+    outcome.textContent = 'L’invio delle disponibilità non è ancora attivo.';
     return;
   }
 
-  entry.people.push(byId('name').value.trim() + ' · ' + byId('specialty').value.trim());
-  entries.set(key, entry);
-  form.reset();
-  render(true);
-  byId('outcome').textContent = 'Disponibilità aggiunta al calendario di prova.';
-});
+  const date = longDay.format(formatDate(monthIndex, selected)) + ' 2027';
+  const chosenShift = slots[entry?.shift ?? shift.value];
+  sending = true;
+  updateSubmit();
+  outcome.textContent = 'Invio in corso…';
 
+  try {
+    const payload = {
+      ...fields,
+      operazione: 'disponibilità',
+      riferimento: crypto.randomUUID(),
+      data: key,
+      fascia: chosenShift,
+      note: byId('notes').value.trim()
+    };
+    await sendAvailability(payload);
+
+    outcome.textContent = '';
+    showConfirmation(payload, date);
+  } catch {
+    outcome.textContent = 'Non siamo riusciti a inviare la disponibilità. Riprova tra poco.';
+  } finally {
+    sending = false;
+    updateSubmit();
+  }
+});
 render();
 </script>
-</body>
-</html>
+</body></html>
