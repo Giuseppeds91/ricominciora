@@ -13,7 +13,7 @@
 #date-title{text-transform:capitalize}
 #date-title,#availability,#month{scroll-margin-top:12px}
 #fixed-shift{font-weight:600}
- .weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 .weekdays{margin-top:16px;font-size:.75rem;color:#486659;font-weight:650}
 .days{margin-top:5px}
 .days button,.date-muted{display:grid;place-items:center;min-height:44px;padding:2px;line-height:1}
@@ -48,9 +48,11 @@ dialog::backdrop{background:rgb(19 38 29 / 54%)}
 dialog .note{color:#fff}
 dialog form .primary{background:#fff;color:#245740;border-color:#fff;min-height:44px}
 dialog form .primary:hover{background:#e8f0e7}
-.dialog-link{background:none;color:inherit;border:0;text-decoration:underline;padding:0 4px;vertical-align:middle}
+.dialog-link{background:none;color:inherit;border:0;text-decoration:underline;padding:0;vertical-align:baseline;font-weight:700}
 .dialog-link:hover{background:#37684f}
 dialog button:focus-visible{outline-color:#fff}
+.confirmation-actions{margin-top:20px}
+#cancel-status:empty{display:none}
 #confirmed-date{font-weight:700;text-transform:capitalize}
 #availability button:disabled{background:#e8ede8;color:#516258;border-color:#cdd8cf;cursor:default}
 header h1{
@@ -71,67 +73,95 @@ header .hero-place{
 }
 </style>
 </head>
-<body><main>
+<body>
+<main>
 <header>
-<small>Giornate di prevenzione 2027</small>
-<h1>La Prevenzione <span class="hero-emphasis">è VITA</span></h1>
-<p class="hero-place">Cuccaro Vetere</p>
-<p>Ci farebbe piacere averti con noi. Scegli il sabato che ti è più comodo e concordiamo insieme i dettagli.</p>
+  <small>Giornate di prevenzione 2027</small>
+  <h1>La Prevenzione <span class="hero-emphasis">è VITA</span></h1>
+  <p class="hero-place">Cuccaro Vetere</p>
+  <p>Ci farebbe piacere averti con noi. Scegli il sabato che ti è più comodo e concordiamo insieme i dettagli.</p>
 </header>
+
 <div class="layout">
-<section class="card">
-<div class="calendar-heading">
-<h2>Scegli un sabato</h2>
-<label for="month">Mese</label><select id="month"></select>
+  <section class="card">
+    <div class="calendar-heading">
+      <h2>Scegli un sabato</h2>
+      <label for="month">Mese</label>
+      <select id="month"></select>
+    </div>
+    <div class="weekdays" aria-hidden="true">
+      <span>Lun</span><span>Mar</span><span>Mer</span><span>Gio</span>
+      <span>Ven</span><span>Sab</span><span>Dom</span>
+    </div>
+    <div class="days" id="days"></div>
+    <p class="note legend"><span>Puoi unirti</span><span>Al completo</span></p>
+  </section>
+
+  <section class="card" id="details" aria-labelledby="date-title" hidden>
+    <h2 id="date-title" tabindex="-1"></h2>
+    <div id="people" class="people" hidden></div>
+    <p id="fixed-shift" hidden></p>
+    <p id="message"></p>
+
+    <button type="button" class="primary" id="open-form"
+      aria-controls="availability" aria-expanded="false">
+      Inserisci la tua disponibilità
+    </button>
+    <button type="button" id="choose-another" hidden>Scegli un altro sabato</button>
+
+    <form id="availability" tabindex="-1" aria-labelledby="date-title" hidden>
+      <div id="shift-choice">
+        <label for="shift">Fascia oraria</label>
+        <select id="shift"></select>
+      </div>
+      <p class="note">Gli orari sono indicativi e li concorderemo insieme.</p>
+
+      <label for="name">Nome</label>
+      <input id="name" required autocomplete="given-name">
+
+      <label for="surname">Cognome</label>
+      <input id="surname" required autocomplete="family-name">
+
+      <label for="specialty">Specializzazione</label>
+      <input id="specialty" required>
+
+      <label for="contact">Cellulare o email <span class="optional">(facoltativo)</span></label>
+      <input id="contact" autocapitalize="none" spellcheck="false">
+
+      <label for="notes">Ti serve qualcosa sul posto? <span class="optional">(facoltativo)</span></label>
+      <textarea id="notes" rows="2"></textarea>
+
+      <button type="submit" disabled>Invia disponibilità</button>
+      <p class="note">La disponibilità verrà aggiunta al calendario dopo la conferma.</p>
+    </form>
+    <p id="outcome" role="status"></p>
+  </section>
 </div>
-<div class="weekdays" aria-hidden="true">
-<span>Lun</span><span>Mar</span><span>Mer</span><span>Gio</span><span>Ven</span><span>Sab</span><span>Dom</span>
-</div>
-<div class="days" id="days"></div>
-<p class="note legend"><span>Puoi unirti</span><span>Al completo</span></p>
-</section>
-<section class="card" id="details" aria-labelledby="date-title" hidden>
-<h2 id="date-title" tabindex="-1"></h2>
-<div id="people" class="people" hidden></div>
-<p id="fixed-shift" hidden></p>
-<p id="message"></p>
-<button type="button" class="primary" id="open-form" aria-controls="availability" aria-expanded="false">Inserisci la tua disponibilità</button>
-<button type="button" id="choose-another" hidden>Scegli un altro sabato</button>
-<form id="availability" tabindex="-1" aria-labelledby="date-title" hidden>
-<div id="shift-choice"><label for="shift">Fascia oraria</label><select id="shift"></select></div>
-<p class="note">Gli orari sono indicativi e li concorderemo insieme.</p>
-<label for="name">Nome</label><input id="name" required autocomplete="given-name">
-<label for="surname">Cognome</label><input id="surname" required autocomplete="family-name">
-<label for="specialty">Specializzazione</label><input id="specialty" required>
-<label for="contact">Cellulare o email <span class="optional">(facoltativo)</span></label>
-<input id="contact" autocapitalize="none" spellcheck="false">
-<label for="notes">Ti serve qualcosa sul posto? <span class="optional">(facoltativo)</span></label>
-<textarea id="notes" rows="2"></textarea>
-<button type="submit" disabled>Invia disponibilità</button>
-<p class="note">La disponibilità verrà aggiunta al calendario dopo la conferma.</p>
-</form>
-<p id="outcome" role="status"></p>
-</section>
-</div>
+
 <dialog id="confirmation" aria-labelledby="confirmation-title">
-<div id="confirmed-content">
-<h2 id="confirmation-title">Grazie, abbiamo ricevuto la tua disponibilità!</h2>
-<p id="confirmed-date"></p>
-<p id="confirmed-shift"></p>
-<p>Aggiorneremo il calendario a breve.</p>
-<p class="note">Per aggiungere un’altra data, seleziona <strong>Torna al calendario</strong>. Se hai confermato il giorno sbagliato, <button type="button" class="dialog-link" id="cancel-availability">clicca qui</button> per annullarlo.</p>
-<p id="cancel-status" role="status"></p>
-</div>
-<div id="cancelled-content" hidden>
-<h2 id="cancelled-title" tabindex="-1">Richiesta di annullamento ricevuta</h2>
-<p id="cancelled-date"></p>
-<p>Se vuoi, puoi scegliere un’altra data dal calendario.</p>
-</div>
-<form method="dialog">
-<button type="submit" class="primary" id="close-confirmation" autofocus>Torna al calendario</button>
-</form>
+  <div id="confirmed-content">
+    <h2 id="confirmation-title">Grazie, abbiamo ricevuto la tua disponibilità!</h2>
+    <p id="confirmed-date"></p>
+    <p id="confirmed-shift"></p>
+    <div class="confirmation-actions">
+      <p>Clicca su <strong>Torna al calendario</strong> per aggiungere un’altra data.</p>
+      <p><button type="button" class="dialog-link" id="cancel-availability">Clicca qui</button> per annullarlo.</p>
+    </div>
+    <p id="cancel-status" role="status"></p>
+  </div>
+
+  <div id="cancelled-content" hidden>
+    <h2 id="cancelled-title" tabindex="-1">Richiesta di annullamento ricevuta</h2>
+    <p id="cancelled-date"></p>
+    <p>Se vuoi, puoi scegliere un’altra data dal calendario.</p>
+  </div>
+
+  <form method="dialog">
+    <button type="submit" class="primary" id="close-confirmation" autofocus>Torna al calendario</button>
+  </form>
 </dialog>
 </main>
+
 <script>
 const byId = id => document.getElementById(id);
 const month = byId('month');
@@ -140,19 +170,24 @@ const shift = byId('shift');
 const form = byId('availability');
 const submit = form.querySelector('button[type="submit"]');
 let sending = false;
-const slots = {morning:'Mattina · 09:30–13:00', afternoon:'Pomeriggio · 14:30–18:30'};
-// Inserisci l’URL del servizio che riceve le richieste e accetta invii JSON.
+
+const slots = {
+  morning: 'Mattina · 09:30–13:00',
+  afternoon: 'Pomeriggio · 14:30–18:30'
+};
 const submissionEndpoint = 'https://formspree.io/f/mjyrywlv';
 
-// Aggiungi i medici confermati qui. Usa una riga per sabato,
+// Aggiungi qui i medici confermati. Usa una riga per sabato,
 // "morning" o "afternoon" e al massimo due nomi in people.
 // Formato: ['2027-01-09', {shift: 'morning', people: ['Nome Cognome · Specializzazione']}],
 const entries = new Map([
 ]);
 
-const longDay = new Intl.DateTimeFormat('it-IT',{weekday:'long',day:'numeric',month:'long'});
-const monthName = new Intl.DateTimeFormat('it-IT',{month:'long',year:'numeric'});
-const formatDate = (m,d) => new Date(2027,m,d);
+const longDay = new Intl.DateTimeFormat('it-IT', {
+  weekday: 'long', day: 'numeric', month: 'long'
+});
+const monthName = new Intl.DateTimeFormat('it-IT', {month: 'long', year: 'numeric'});
+const formatDate = (m, d) => new Date(2027, m, d);
 const dateKey = (monthIndex, day) =>
   `2027-${String(monthIndex + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 const details = byId('details');
@@ -160,68 +195,84 @@ const openForm = byId('open-form');
 const chooseAnother = byId('choose-another');
 let selected = null;
 
-for (let m=0;m<12;m++) month.add(new Option(monthName.format(formatDate(m,1)),m));
-for (const [value,label] of Object.entries(slots)) shift.add(new Option(label,value));
+for (let m = 0; m < 12; m++) {
+  month.add(new Option(monthName.format(formatDate(m, 1)), m));
+}
+for (const [value, label] of Object.entries(slots)) {
+  shift.add(new Option(label, value));
+}
 
 function reveal(element) {
-  element.focus({preventScroll:true});
+  element.focus({preventScroll: true});
   if (matchMedia('(max-width:620px)').matches) {
     element.scrollIntoView({
-      block:'start',
-      behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'
+      block: 'start',
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
     });
   }
 }
 
-function render(focusDate=false) {
+function render(focusDate = false) {
   const m = Number(month.value);
-  const entry = entries.get(dateKey(m,selected));
+  const entry = entries.get(dateKey(m, selected));
   const count = entry?.people.length ?? 0;
   days.replaceChildren();
-  const leading = (formatDate(m,1).getDay()+6)%7;
-  for (let i=0;i<leading;i++) days.append(document.createElement('span'));
-  for (let d=1;d<=formatDate(m+1,0).getDate();d++) {
-    const date = formatDate(m,d);
+
+  const leading = (formatDate(m, 1).getDay() + 6) % 7;
+  for (let i = 0; i < leading; i++) {
+    days.append(document.createElement('span'));
+  }
+
+  for (let d = 1; d <= formatDate(m + 1, 0).getDate(); d++) {
+    const date = formatDate(m, d);
     if (date.getDay() !== 6) {
       const inactive = document.createElement('span');
       inactive.className = 'date-muted';
       inactive.textContent = d;
-      inactive.setAttribute('aria-hidden','true');
+      inactive.setAttribute('aria-hidden', 'true');
       days.append(inactive);
       continue;
     }
-    const people = entries.get(dateKey(m,d))?.people.length ?? 0;
+
+    const people = entries.get(dateKey(m, d))?.people.length ?? 0;
     const button = document.createElement('button');
     button.type = 'button';
-    button.setAttribute('aria-pressed',String(d===selected));
+    button.setAttribute('aria-pressed', String(d === selected));
     button.textContent = d;
     button.dataset.count = people;
-    const status = ['Libero','Puoi unirti','Al completo'][people];
-    button.setAttribute('aria-label', longDay.format(date)+' · '+status);
-    button.addEventListener('click',()=>{selected=d;render(true)});
+    const status = ['Libero', 'Puoi unirti', 'Al completo'][people];
+    button.setAttribute('aria-label', longDay.format(date) + ' · ' + status);
+    button.addEventListener('click', () => {
+      selected = d;
+      render(true);
+    });
     days.append(button);
   }
-  details.hidden = selected===null;
+
+  details.hidden = selected === null;
   if (details.hidden) return;
-  byId('date-title').textContent = longDay.format(formatDate(m,selected));
+
+  byId('date-title').textContent = longDay.format(formatDate(m, selected));
   const people = byId('people');
   people.replaceChildren();
+
   for (const name of entry?.people ?? []) {
     const row = document.createElement('p');
     row.textContent = name;
     people.append(row);
   }
-  people.hidden = count===0;
+
+  people.hidden = count === 0;
   form.hidden = true;
-  openForm.hidden = count===2;
-  openForm.setAttribute('aria-expanded','false');
-  openForm.textContent = count===1
-    ? (entry.shift==='morning'?'Partecipa alla mattina':'Partecipa al pomeriggio')
+  openForm.hidden = count === 2;
+  openForm.setAttribute('aria-expanded', 'false');
+  openForm.textContent = count === 1
+    ? (entry.shift === 'morning' ? 'Partecipa alla mattina' : 'Partecipa al pomeriggio')
     : 'Inserisci la tua disponibilità';
-  chooseAnother.hidden = count!==2;
-  byId('shift-choice').hidden = count!==0;
-  shift.disabled = count!==0;
-  byId('fixed-shift').hidden = count===0;
+  chooseAnother.hidden = count !== 2;
+  byId('shift-choice').hidden = count !== 0;
+  shift.disabled = count !== 0;
+  byId('fixed-shift').hidden = count === 0;
   byId('fixed-shift').textContent = entry ? slots[entry.shift] : '';
   byId('message').textContent = [
     'Per questo sabato puoi scegliere tra mattina e pomeriggio.',
@@ -229,24 +280,29 @@ function render(focusDate=false) {
     'Per questa data partecipano già due medici.'
   ][count];
   byId('outcome').textContent = '';
+
   if (focusDate) reveal(byId('date-title'));
 }
-month.addEventListener('change',()=>{
-  selected=null;
+
+month.addEventListener('change', () => {
+  selected = null;
   render();
 });
-openForm.addEventListener('click',()=>{
-  form.hidden=false;
-  openForm.setAttribute('aria-expanded','true');
-  openForm.hidden=true;
+
+openForm.addEventListener('click', () => {
+  form.hidden = false;
+  openForm.setAttribute('aria-expanded', 'true');
+  openForm.hidden = true;
   updateSubmit();
   reveal(form);
 });
-chooseAnother.addEventListener('click',()=>{
-  selected=null;
+
+chooseAnother.addEventListener('click', () => {
+  selected = null;
   render();
   reveal(month);
 });
+
 const confirmation = byId('confirmation');
 const cancelAvailability = byId('cancel-availability');
 const closeConfirmation = byId('close-confirmation');
@@ -298,6 +354,7 @@ cancelAvailability.addEventListener('click', async () => {
     closeConfirmation.disabled = false;
   }
 });
+
 confirmation.addEventListener('close', () => {
   selected = null;
   byId('notes').value = '';
@@ -378,6 +435,8 @@ form.addEventListener('submit', async event => {
     updateSubmit();
   }
 });
+
 render();
 </script>
-</body></html>
+</body>
+</html>
